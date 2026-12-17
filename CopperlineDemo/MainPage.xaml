@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CopperlineDemo.MainPage"
+             Title="Copperline River Co.">
+    <Grid RowDefinitions="Auto,*">
+        <SearchBar Grid.Row="0"
+                   Placeholder="Search excursions..."
+                   TextChanged="OnSearchTextChanged" />
+        <CollectionView Grid.Row="1"
+                        x:Name="ExcursionList"
+                        SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Stroke="LightGray"
+                            StrokeShape="RoundRectangle 5"
+                            Margin="8"
+                            Padding="12">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                <Label Text="{Binding Name}"
+                                       FontSize="16"
+                                       FontAttributes="Bold" />
+                                <Label Text="{Binding DurationMinutes, StringFormat='{0} min'}" />
+                                <Label Text="{Binding BasePrice, StringFormat='From {0} ₽'}" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1"
+                                    Text="Book Now"
+                                    Clicked="OnBookNowClicked"
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

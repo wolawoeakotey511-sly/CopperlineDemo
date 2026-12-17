@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CopperlineDemo.SplashPage"
+             Title="Copperline River Co.">
+    <VerticalStackLayout Padding="24" Spacing="16" VerticalOptions="Center">
+        <Label Text="Copperline River Co."
+               FontSize="28"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+        <Label Text="River Experiences, Simplified"
+               FontSize="14"
+               HorizontalOptions="Center"
+               TextColor="Gray" />
+        <Entry x:Name="EmailEntry" Placeholder="Email" Keyboard="Email" />
+        <Entry x:Name="PasswordEntry" Placeholder="Password" IsPassword="True" />
+        <Button Text="Sign In" Clicked="OnSignInClicked" />
+        <Button Text="Continue as Guest" Clicked="OnGuestClicked"
+                BackgroundColor="Transparent" TextColor="Blue" />
+    </VerticalStackLayout>
+</ContentPage>

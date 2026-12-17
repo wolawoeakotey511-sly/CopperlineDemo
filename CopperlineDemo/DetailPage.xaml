@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CopperlineDemo.DetailPage"
+             Title="{Binding Name}">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+            <Label Text="{Binding DurationMinutes, StringFormat='Duration: {0} min'}" />
+            <Label Text="{Binding VesselName, StringFormat='Vessel: {0}'}" />
+            <Label Text="{Binding Route, StringFormat='Route: {0}'}" />
+            <Label Text="{Binding Description}" />
+            <Label Text="Upcoming departures:" FontAttributes="Bold" />
+            <CollectionView x:Name="DepartureList"
+                            SelectionMode="Single"
+                            SelectionChanged="OnDepartureSelected">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Stroke="LightGray"
+                                StrokeShape="RoundRectangle 5"
+                                Margin="4"
+                                Padding="8">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding DateTime, StringFormat='{0:dd.MM HH:mm}'}" />
+                                <Label Text="{Binding AvailableSeats, StringFormat='{0} seats available'}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <Button x:Name="BookButton"
+                    Text="Book This Excursion"
+                    IsEnabled="False"
+                    Clicked="OnBookClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
